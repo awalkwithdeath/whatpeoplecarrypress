@@ -1,0 +1,20 @@
+name: Publish site
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename preview to index and add CNAME
+        run: |
+          if [ -f what-people-carry-press-page-preview.html ]; then
+            mv what-people-carry-press-page-preview.html index.html
+            printf 'whatpeoplecarrypress.com\n' > CNAME
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -A
+            git commit -m 'Publish index.html and CNAME'
+            git push
+          fi
