@@ -1,0 +1,31 @@
+name: Add Instagram link
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add Instagram link to index.html
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          assert "instagram.com/awalkwithdeath" not in s, "Instagram link already present"
+          old = "<span>Threads &middot; <b>@awalkwithdeath</b></span>"
+          assert s.count(old) == 1, f"Threads anchor count={s.count(old)}"
+          new = old + '\n<span><a href="https://instagram.com/awalkwithdeath" style="color:inherit;text-decoration:none">Instagram &middot; <b>@awalkwithdeath</b></a></span>'
+          p.write_text(s.replace(old, new), encoding="utf-8")
+          print("updated")
+          PY
+      - name: Commit
+        run: |
+          git config user.name "awalkwithdeath"
+          git config user.email "awalkwithdeath@users.noreply.github.com"
+          git rm -q .github/workflows/add-instagram.yml
+          git add index.html
+          git diff --cached --stat
+          git commit -m "Add Instagram link"
+          git push
