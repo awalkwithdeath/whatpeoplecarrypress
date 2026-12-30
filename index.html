@@ -249,6 +249,23 @@
     </form>
   </div>
 </section>
+      <section class="never-said" id="reader-list">
+  <div class="inner">
+    <h2>Walk With Me</h2>
+    <p class="lede">The books are coming. Leave your email and you'll hear it from me first — release news, free community copies, readings, and the pieces I don't post anywhere else. No spam. Just the work, when there's work to share.<br><br><strong>You are not alone.</strong></p>
+    <div class="wall-thanks" id="reader-thanks">You're in. Thank you for walking with me — please don't carry it alone.</div>
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="0523d643-589a-471e-8aaa-0118ffe69a94">
+      <input type="hidden" name="subject" value="What People Carry Press — reader list signup">
+      <input type="hidden" name="redirect" value="https://whatpeoplecarrypress.com/?joined=1#reader-list">
+      <input type="text" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="reader-email">Your email</label>
+      <input id="reader-email" name="email" type="email" required placeholder="you@example.com" style="width:100%;min-height:52px;background:#0a0a0b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px;font:inherit;margin-bottom:16px">
+      <button type="submit">Walk with me</button>
+      <p class="small">One list, kept by What People Carry Press. Unsubscribe anytime by replying to any email. Your address is never sold or shared.</p>
+    </form>
+  </div>
+</section>
       <section class="find">
         <h2>Find Rick E.</h2>
         <p class="sub">Art, quotes, and pieces of the work, posted as it comes. Same man, same words, everywhere.</p>
@@ -275,6 +292,6 @@
       What People Carry Press &middot; Kansas City<br />
       &copy; Rick E. Fulkerson<br /><a href="https://hits.sh/whatpeoplecarrypress.com/" rel="noopener"><img src="https://hits.sh/whatpeoplecarrypress.com.svg?style=flat-square&label=visits&color=2a2a2e&labelColor=131315" alt="Visit count" loading="lazy" /></a>
     </footer>
-  <script>if(new URLSearchParams(location.search).get('sent')==='1'){var t=document.getElementById('wall-thanks');if(t)t.style.display='block';}</script>
+  <script>var q=new URLSearchParams(location.search);if(q.get('sent')==='1'){var t=document.getElementById('wall-thanks');if(t)t.style.display='block';}if(q.get('joined')==='1'){var r=document.getElementById('reader-thanks');if(r)r.style.display='block';}</script>
 </body>
 </html>
