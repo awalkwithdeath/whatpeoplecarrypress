@@ -12,7 +12,24 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    </style>
+    section.never-said{padding:60px 0;border-top:1px solid var(--line)}
+.never-said .inner{max-width:760px;margin:0 auto;padding:0 22px;text-align:center}
+.never-said h2{font-size:clamp(34px,5.5vw,48px);line-height:1.1;margin:0 0 18px;font-weight:600}
+.never-said .lede{color:var(--muted);max-width:620px;margin:0 auto 34px}
+.never-said .lede strong{color:var(--ink)}
+.wall-empty{color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:28px 22px;margin:0 0 16px}
+.wall-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;margin:16px 0;text-align:left}
+.wall-card p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px}
+.wall-thanks{display:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:14px 18px;margin:0 0 20px}
+.never-said form{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;text-align:left}
+.never-said label{display:block;font-weight:600;margin-bottom:8px}
+.never-said textarea{width:100%;min-height:160px;background:#0a0a0b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px;font:inherit}
+.never-said .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-weight:400}
+.never-said .check input{margin-top:5px;width:20px;height:20px;flex:none}
+.never-said button{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--gold);color:#111;font:inherit;font-weight:700;cursor:pointer}
+.never-said .small{color:var(--muted);font-size:14px}
+.never-said .honey{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+</style>
     <style>
       :root {
         --bg: #0a0a0b;
@@ -132,54 +149,7 @@
         .hero { padding-top: 40px; }
       }
     </style>
-  <style>, section before <section class="never-said" id="never-said-out-loud">
-  <div class="inner">
-    <h2>What You've Never<br>Said Out Loud</h2>
-    <p class="lede">Some things sit in your chest for years because there was never a safe place to say them. Say it here. <strong>No name. No judgment. Nobody fixing you.</strong> Just proof that you're not the only one carrying something.<br><br>Whether it's something that happened to you and traumatized you. Something that happened to you that weighs on you every day, that you need to say to just let go or accept.<br><br>Or something you may have done that you regret, and yet realize that mistakes happen and you're not this awful person people may make you out to be.<br><br><strong>You are not alone.</strong></p>
-    <div class="wall-thanks" id="wall-thanks">Thank you. It was received. Posts are read before they appear — please don't carry it alone.</div>
-    <div class="wall-empty">The wall starts empty.<br>The first true thing said here will not be the last.</div>
-    <!-- Approved anonymous posts are added here as .wall-card by Milo after moderation. Nothing posts instantly. -->
-    <form action="https://formsubmit.co/fansthatneedahand@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="What You've Never Said Out Loud — anonymous submission">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="true">
-      <input type="hidden" name="_next" value="https://whatpeoplecarrypress.com/?sent=1#never-said-out-loud">
-      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label for="wall-story">Say it here</label>
-      <textarea id="wall-story" name="message" required placeholder="What have you been carrying that you've never said out loud?"></textarea>
-      <label class="check"><input type="checkbox" name="permission" value="Yes — post anonymously" required> <span>You can post this anonymously. I understand names and identifying details may be removed before it appears.</span></label>
-      <button type="submit">Say it</button>
-      <p class="small">No name. No email. No account. Posts are read before they appear, so nothing goes up instantly — that's how this stays safe for the person who wrote it. Sending is a chance, not a promise that it will be posted.</p>
-      <p class="small">This page is not a crisis line. If you might act on hurting yourself, call or text <strong>988</strong> in the U.S., or call <strong>911</strong> if you're in immediate danger. Please don't carry it alone.</p>
-    </form>
-  </div>
-</section>
-      <section class="find"> (or before footer), JS before <script>
-if (new URLSearchParams(location.search).get('sent') === '1') {
-  var t = document.getElementById('wall-thanks');
-  if (t) t.style.display = 'block';
-}
-</script>
-  </body> -->
-<style>
-section.never-said{padding:60px 0;border-top:1px solid var(--line)}
-.never-said .inner{max-width:760px;margin:0 auto;padding:0 22px;text-align:center}
-.never-said h2{font-size:clamp(34px,5.5vw,48px);line-height:1.1;margin:0 0 18px;font-weight:600}
-.never-said .lede{color:var(--muted);max-width:620px;margin:0 auto 34px}
-.never-said .lede strong{color:var(--ink)}
-.wall-empty{color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:28px 22px;margin:0 0 16px}
-.wall-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;margin:16px 0;text-align:left}
-.wall-card p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px}
-.wall-thanks{display:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:14px 18px;margin:0 0 20px}
-.never-said form{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;text-align:left}
-.never-said label{display:block;font-weight:600;margin-bottom:8px}
-.never-said textarea{width:100%;min-height:160px;background:#0a0a0b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px;font:inherit}
-.never-said .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-weight:400}
-.never-said .check input{margin-top:5px;width:20px;height:20px;flex:none}
-.never-said button{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--gold);color:#111;font:inherit;font-weight:700;cursor:pointer}
-.never-said .small{color:var(--muted);font-size:14px}
-.never-said .honey{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
-</style>
+
 </head>
   <body>
     <header class="hero">
@@ -258,6 +228,28 @@ section.never-said{padding:60px 0;border-top:1px solid var(--line)}
         </div>
       </section>
 
+      <section class="never-said" id="never-said-out-loud">
+  <div class="inner">
+    <h2>What You've Never<br>Said Out Loud</h2>
+    <p class="lede">Some things sit in your chest for years because there was never a safe place to say them. Say it here. <strong>No name. No judgment. Nobody fixing you.</strong> Just proof that you're not the only one carrying something.<br><br>Whether it's something that happened to you and traumatized you. Something that happened to you that weighs on you every day, that you need to say to just let go or accept.<br><br>Or something you may have done that you regret, and yet realize that mistakes happen and you're not this awful person people may make you out to be.<br><br><strong>You are not alone.</strong></p>
+    <div class="wall-thanks" id="wall-thanks">Thank you. It was received. Posts are read before they appear — please don't carry it alone.</div>
+    <div class="wall-empty">The wall starts empty.<br>The first true thing said here will not be the last.</div>
+    <!-- Approved anonymous posts are added here as .wall-card by Milo after moderation. Nothing posts instantly. -->
+    <form action="https://formsubmit.co/fansthatneedahand@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="What You've Never Said Out Loud — anonymous submission">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_next" value="https://whatpeoplecarrypress.com/?sent=1#never-said-out-loud">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="wall-story">Say it here</label>
+      <textarea id="wall-story" name="message" required placeholder="What have you been carrying that you've never said out loud?"></textarea>
+      <label class="check"><input type="checkbox" name="permission" value="Yes — post anonymously" required> <span>You can post this anonymously. I understand names and identifying details may be removed before it appears.</span></label>
+      <button type="submit">Say it</button>
+      <p class="small">No name. No email. No account. Posts are read before they appear, so nothing goes up instantly — that's how this stays safe for the person who wrote it. Sending is a chance, not a promise that it will be posted.</p>
+      <p class="small">This page is not a crisis line. If you might act on hurting yourself, call or text <strong>988</strong> in the U.S., or call <strong>911</strong> if you're in immediate danger. Please don't carry it alone.</p>
+    </form>
+  </div>
+</section>
       <section class="find">
         <h2>Find Rick E.</h2>
         <p class="sub">Art, quotes, and pieces of the work, posted as it comes. Same man, same words, everywhere.</p>
@@ -283,5 +275,6 @@ section.never-said{padding:60px 0;border-top:1px solid var(--line)}
       What People Carry Press &middot; Kansas City<br />
       &copy; Rick E. Fulkerson<br /><a href="https://hits.sh/whatpeoplecarrypress.com/" rel="noopener"><img src="https://hits.sh/whatpeoplecarrypress.com.svg?style=flat-square&label=visits&color=2a2a2e&labelColor=131315" alt="Visit count" loading="lazy" /></a>
     </footer>
-  </body>
+  <script>if(new URLSearchParams(location.search).get('sent')==='1'){var t=document.getElementById('wall-thanks');if(t)t.style.display='block';}</script>
+</body>
 </html>
