@@ -1,0 +1,48 @@
+name: Update wall and portrait
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update index.html
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          p = pathlib.Path('index.html')
+          s = p.read_text()
+          alt = 'Black-and-white sketch portrait of Rick E., long hair, looking straight at you'
+          count = 0
+          def repl(m):
+              global count
+              tag = m.group(0)
+              if alt in tag and 'src="data:image/' in tag:
+                  count += 1
+                  return re.sub(r'src="data:image/[^"]+"', 'src="rick_e_profile_centered.jpg"', tag, count=1)
+              return tag
+          s = re.sub(r'<img\b[^>]*>', repl, s)
+          print('portrait replacements', count)
+          if count < 1:
+              sys.exit('portrait not found')
+          text = "I used to wish for death every single day. I was sad. I was lonely. Even though I was never alone. Even though I had all the reasons in the world to be happy. I was just done with life. But it wasn't done with me. I held on. And I'm glad I did! I don't feel that way anymore. Just hold on. It gets better .."
+          if text in s:
+              sys.exit('wall post already present')
+          m = re.search(r'<div class="wall-card">.*?</div>', s, re.S)
+          if not m:
+              sys.exit('wall-card not found')
+          new_card = '<div class="wall-card"><p>' + text + '</p></div>'
+          s = s[:m.end()] + '\n      ' + new_card + s[m.end():]
+          p.write_text(s)
+          print('done')
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "awalkwithdeath"
+          git config user.email "awalkwithdeath@users.noreply.github.com"
+          rm .github/workflows/update-wall-portrait.yml
+          git add index.html .github/workflows/update-wall-portrait.yml
+          git commit -m "Add second anonymous wall post and centered portrait"
+          git push
